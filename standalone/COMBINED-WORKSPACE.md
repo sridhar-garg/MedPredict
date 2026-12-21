@@ -79,8 +79,7 @@ Do not use prototype predictions for medical decisions.
 Supabase project (existing name): AI Workspace, Mumbai, ref lfysbdtkysbomfgubofi.
 The schema in backend/schema.sql and backend/workspace.sql has been applied.
 The language column migration in backend/preferences.sql has also been applied.
-The edge function medpredict-assistant is deployed, but requires Gemini
-secrets configured by the owner.
+The edge function medpredict-assistant is deployed, but uses the GroqCloud assistant with server-side secrets configured by the owner.
 
 1. Enable Google under Authentication > Providers using the existing Google
    web OAuth client. Add the project's callback to Authorized redirect URIs:
@@ -89,8 +88,8 @@ secrets configured by the owner.
    - http://127.0.0.1:8766/auth/callback
    - app.aiworkspace.mobile://auth-callback
 3. Disable other login providers and email/password signup. Do not place
-   the OAuth client secret, Gemini key or service key in the client.
-4. If needed, set GEMINI_API_KEY and a supported GEMINI_MODEL in Edge
+   the OAuth client secret, Groq API key or service key in the client.
+4. If needed, set GROQ_API_KEY and a supported GROQ_MODEL in Edge
    Function Secrets. MedPredict's offline guide does not require a key.
 5. Build using standalone/build_native.py with this project's URL and
    publishable key. The Android app and Windows executable have separate
@@ -105,3 +104,6 @@ and blocked non-Google identity, then rolled back its synthetic records.
 All module inline scripts were parsed. The compiled APK signature and
 metadata and Windows PE payload were verified. Live Google sign-in and
 actual Android/Windows device UI still require testing after provider setup.
+
+
+Version 1.1.6 aligns the release branding and version metadata with the Aroham AI Windows and Android builds. The online educational assistant uses GroqCloud through the Supabase Edge Function; GROQ_API_KEY and GROQ_MODEL remain server-side secrets and are never bundled in the client.
